@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useState } from 'react';
+import { useRef, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Sphere, Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -11,11 +11,6 @@ interface NodeData {
     position: THREE.Vector3;
 }
 
-interface ArcData {
-    id: string;
-    start: THREE.Vector3;
-    end: THREE.Vector3;
-}
 
 const latLongToVector3 = (lat: number, lon: number, radius: number): THREE.Vector3 => {
     const phi = (90 - lat) * (Math.PI / 180);
@@ -44,9 +39,7 @@ const Arc = ({ start, end }: { start: THREE.Vector3; end: THREE.Vector3 }) => {
 
     return (
         <>
-            <line geometry={lineGeometry}>
-                <lineBasicMaterial color="#00f2ff" transparent opacity={0.2} />
-            </line>
+            <primitive object={useMemo(() => new THREE.Line(lineGeometry, new THREE.LineBasicMaterial({ color: "#00f2ff", transparent: true, opacity: 0.2 })), [lineGeometry])} />
             <Pulse curve={curve} />
         </>
     );
@@ -130,7 +123,7 @@ const GlobeScene = () => {
         });
     }, [nodes]);
 
-    useFrame((state) => {
+    useFrame(() => {
         if (globeRef.current) {
             globeRef.current.rotation.y += 0.002;
         }
