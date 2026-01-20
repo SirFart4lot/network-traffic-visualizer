@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-blue: #00f2ff;
+  --color-cyber-blue-dark: #006677;
+  --color-cyber-magenta: #ff00ff;
+  --color-cyber-magenta-dark: #770077;
+  --color-cyber-dark: #050505;
+  --color-cyber-panel: rgba(10, 10, 20, 0.7);
+
+  /* Standard tailwind-like shades for convenience */
+  --color-magenta-400: #ff55ff;
+  --color-magenta-500: #ff00ff;
+  --color-blue-400: #44f2ff;
+
+  --font-orbitron: "Orbitron", sans-serif;
+
+  @keyframes scan {
+    from {
+      transform: translateY(-100%);
+    }
+
+    to {
+      transform: translateY(100%);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  background-color: var(--color-cyber-dark);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e0e0e0;
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--color-cyber-panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .neon-glow {
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5), 0 0 20px rgba(0, 242, 255, 0.3);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+  }
+
+  .scan-line {
+    background: linear-gradient(to bottom, transparent, var(--color-cyber-blue), transparent);
+    animation: scan 3s linear infinite;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-blue);
+  border-radius: 2px;
+}
