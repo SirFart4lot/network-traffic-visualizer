@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# NetVisor | Network Operations Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, cyberpunk-themed network monitoring dashboard built with **React**, **Three.js**, and **Tailwind CSS**. Designed as a premium portfolio piece to demonstrate skills in 3D data visualization and real-time telemetry.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **3D Interactive Globe**: Procedurally generated 15-node network graph on a semi-transparent, glowing globe using `React Three Fiber`.
+- **Dynamic Traffic Pulses**: Animated "data packets" traveling along arcs between global regions.
+- **Real-Time Telemetry**: High-frequency AreaCharts (60ms updates) tracking Network Latency and Packet Loss using `Recharts`.
+- **Interactive HUD**: User-responsive elements including node-hover tooltips, dispatch diagnostic notifications, and a terminal-style operational log.
+- **Micro-Animations**: Smooth UI transitions powered by `Framer Motion` and high-performance CSS animations.
+- **Modern Tech Stack**: React (Vite), TypeScript, Tailwind CSS 4, Lucide Icons.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19 (Vite)
+- **3D Engine**: Three.js / React Three Fiber
+- **Data Visualization**: Recharts
+- **Animations**: Framer Motion
+- **Styling**: Tailwind CSS 4
+- **Icons**: Lucide React
 
-## Expanding the ESLint configuration
+## 📦 Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🎨 Design Philosophy
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Inspired by sci-fi "Control Center" aesthetics, the dashboard uses a custom color palette:
+- **Cyber Blue**: `#00f2ff` (Primary actions, nominal status)
+- **Cyber Magenta**: `#ff00ff` (Telemetry warnings, critical jobs)
+- **Dark Space**: `#050505` (Deep space foundation)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The UI utilizes **glassmorphism** panels and **neon glow** effects to create an expensive, enterprise-grade feel.
